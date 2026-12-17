@@ -22,7 +22,64 @@ interface PriceReport {
 
 type SortMode = 'new' | 'cheap'
 
-const normalize = (text: string) => text.toLocaleLowerCase('tr-TR').trim()
+// Türkçe harfleri sadeleştirir: "Çikolata" -> "cikolata", "ŞEKERLEME" -> "sekerleme"
+const normalize = (text: string) =>
+    text
+        .toLocaleLowerCase('tr-TR')
+        .replace(/ı/g, 'i')
+        .replace(/ş/g, 's')
+        .replace(/ç/g, 'c')
+        .replace(/ö/g, 'o')
+        .replace(/ü/g, 'u')
+        .replace(/ğ/g, 'g')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .trim()
+
+// İki kelime arasında kaç harf farkı olduğunu sayar (1 harf yanlış = 1 fark)
+const editDistance = (a: string, b: string): number => {
+    const prev = Array.from({ length: b.length + 1 }, (_, i) => i)
+
+    for (let i = 1; i <= a.length; i++) {
+        let diagonal = prev[0]
+        prev[0] = i
+
+        for (let j = 1; j <= b.length; j++) {
+            const temp = prev[j]
+            prev[j] = Math.min(
+                prev[j] + 1,
+                prev[j - 1] + 1,
+                diagonal + (a[i - 1] === b[j - 1] ? 0 : 1)
+            )
+            diagonal = temp
+        }
+    }
+
+    return prev[b.length]
+}
+
+// Aranan kelime, ürün adındaki kelimelerden birine benziyor mu?
+const wordMatches = (token: string, words: string[]): boolean => {
+    const allowed = token.length <= 3 ? 0 : token.length <= 6 ? 1 : 2
+
+    return words.some((word) => {
+        if (word.includes(token)) return true
+        if (allowed === 0) return false
+        // Hem tam kelimeye hem de aynı uzunluktaki başlangıcına bakarız (eksik yazılmış olabilir)
+        return (
+            editDistance(token, word) <= allowed ||
+            editDistance(token, word.slice(0, token.length)) <= allowed
+        )
+    })
+}
+
+const matchesSearch = (productName: string, query: string): boolean => {
+    const tokens = normalize(query).split(/\s+/).filter(Boolean)
+    if (tokens.length === 0) return true
+
+    const words = normalize(productName).split(/[^a-z0-9]+/).filter(Boolean)
+    return tokens.every((token) => wordMatches(token, words))
+}
 
 const formatPrice = (value: number) =>
     `${Number(value).toLocaleString('tr-TR', { maximumFractionDigits: 2 })} TL`
@@ -88,10 +145,9 @@ function PricesPage() {
     }, [reports])
 
     const visible = useMemo(() => {
-        const q = normalize(search)
         const list = reports.filter((r) => {
             if (store && r.store_name !== store) return false
-            if (q && !normalize(r.product_name).includes(q)) return false
+            if (!matchesSearch(r.product_name, search)) return false
             return true
         })
 
