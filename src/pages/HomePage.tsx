@@ -109,9 +109,8 @@ function HomePage() {
                             Ne nerede ne kadar?
                         </h2>
                         <p className="text-gray-300 text-sm md:text-base mt-1">
-                            Aynı ürün A101'de 27 TL, BİM'de 12 TL olabiliyor. Gördüğün fiyatı anonim paylaş,
-                            kimse fazla ödemesin.
-                        </p>
+    Gördüğün fiyatı paylaş, aynı ürünün başka yerde kaça satıldığını herkes görsün. Kimse fazla ödemesin.
+</p>
                         <span className="inline-block mt-3 bg-purple-600 text-white text-sm font-bold rounded-full px-5 py-2">
                             Fiyatlara bak →
                         </span>

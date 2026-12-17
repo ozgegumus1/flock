@@ -176,7 +176,7 @@ function NewPricePage() {
                         onChange={(e) => setStoreName(e.target.value)}
                         maxLength={80}
                         list="store-suggestions"
-                        placeholder="ör. A101"
+                        placeholder="ör. x"
                         className={input}
                     />
                     <datalist id="store-suggestions">
@@ -204,7 +204,7 @@ function NewPricePage() {
                         onChange={(e) => setNote(e.target.value)}
                         maxLength={300}
                         rows={3}
-                        placeholder="ör. Aynı ürün BİM'de çok daha ucuzdu"
+                        placeholder="ör. Aynı ürün x'de çok daha ucuzdu"
                         className={input}
                     />
                 </div>
