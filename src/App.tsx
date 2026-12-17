@@ -30,6 +30,8 @@ const DeleteAccountPage = lazy(() => import("./pages/DeleteAccountPage"));
 const PostDetailPage = lazy(() => import("./pages/PostDetailPage"));
 const SavedPostsPage = lazy(() => import("./pages/SavedPostsPage"));
 const TopicPage = lazy(() => import("./pages/TopicPage"));
+const PricesPage = lazy(() => import("./pages/PricesPage"));
+const NewPricePage = lazy(() => import("./pages/NewPricePage"));
 const NewQuestionPage = lazy(() => import("./pages/NewQuestionPage"));
 const AdminPage = lazy(() => import("./pages/AdminPage"));
 
@@ -105,10 +107,12 @@ function App () {
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/konu/:slug" element={<TopicPage />} />
+          <Route path="/ne-nerede-ne-kadar" element={<PricesPage />} />
           <Route path="/gonderi/:postId" element={<PostDetailPage />} />
           <Route path="/profil/:username" element={<ProfilePage />} />
 
           <Route path="/yeni-soru" element={<RequireAuth><NewQuestionPage /></RequireAuth>} />
+          <Route path="/fiyat-ekle" element={<RequireAuth><NewPricePage /></RequireAuth>} />
           <Route path="/yonetim" element={<RequireAuth><AdminPage /></RequireAuth>} />
           <Route path="/profil-duzenle" element={<RequireAuth><EditProfilePage /></RequireAuth>} />
           <Route path="/kaydedilenler" element={<RequireAuth><SavedPostsPage /></RequireAuth>} />

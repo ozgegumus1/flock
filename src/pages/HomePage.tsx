@@ -98,6 +98,27 @@ function HomePage() {
                 </div>
             </div>
 
+            <Link
+                to="/ne-nerede-ne-kadar"
+                className="block m-4 rounded-3xl bg-purple-900 border border-purple-600 p-6 md:p-8 hover:border-purple-400 transition"
+            >
+                <div className="flex items-center gap-4 md:gap-6">
+                    <div className="text-5xl md:text-6xl shrink-0">🛒</div>
+                    <div className="min-w-0">
+                        <h2 className="text-ink text-2xl md:text-3xl font-bold leading-snug">
+                            Ne nerede ne kadar?
+                        </h2>
+                        <p className="text-gray-300 text-sm md:text-base mt-1">
+                            Aynı ürün A101'de 27 TL, BİM'de 12 TL olabiliyor. Gördüğün fiyatı anonim paylaş,
+                            kimse fazla ödemesin.
+                        </p>
+                        <span className="inline-block mt-3 bg-purple-600 text-white text-sm font-bold rounded-full px-5 py-2">
+                            Fiyatlara bak →
+                        </span>
+                    </div>
+                </div>
+            </Link>
+
             {!user && (
                 <div className="m-4 rounded-3xl bg-purple-900 border border-gray-800 p-6">
                     <h2 className="text-ink text-2xl font-bold leading-snug">
